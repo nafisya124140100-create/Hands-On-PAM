@@ -104,7 +104,6 @@ fun Handson3Screen(viewModel: TodoViewModel = viewModel { TodoViewModel() }) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // List Todo
         LazyColumn {
             items(uiState.todos) { todo ->
                 Row(
