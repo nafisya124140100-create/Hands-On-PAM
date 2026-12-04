@@ -9,15 +9,24 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.io.IOException
 
 class UserRepository {
     suspend fun getUsers(): List<RemoteUser> = fetchUsers()
 }
 
-sealed class UiState {
-    data object Loading : UiState()
-    data class Success(val users: List<RemoteUser>) : UiState()
-    data class Error(val message: String) : UiState()
+sealed interface UiState {
+    data object Loading : UiState
+    data class Success(val users: List<RemoteUser>) : UiState
+    data class Error(val message: String) : UiState
+}
+
+fun pesanUntuk(e: Exception): String {
+    return when (e) {
+        is IOException -> "Koneksi internet bermasalah. Periksa jaringan Anda."
+        is IllegalStateException -> "Data dari server tidak valid."
+        else -> e.message ?: "Terjadi kesalahan yang tidak diketahui."
+    }
 }
 
 class UserListStateHolder(
@@ -32,7 +41,7 @@ class UserListStateHolder(
             val users = repository.getUsers()
             _state.value = UiState.Success(users)
         } catch (e: Exception) {
-            _state.value = UiState.Error(e.message ?: "Terjadi kesalahan")
+            _state.value = UiState.Error(pesanUntuk(e))
         }
     }
 }
