@@ -43,7 +43,7 @@ fun Handson1Screen() {
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { count-- },
-                enabled = count > 0  {
+                enabled = count > 0  ) {
                 Text("-")
             }
             Button(onClick = {  count++ }) {
