@@ -1,13 +1,24 @@
-package com.itera.pam.p7
+package com.itera.pam.p7.db
 
-import androidx.compose.ui.window.Window
-import androidx.compose.ui.window.application
-import com.itera.pam.p7.db.AppDatabase
-import com.itera.pam.p7.db.DatabaseDriverFactory
+import com.squareup.sqldelight.db.SqlDriver
+import com.squareup.sqldelight.drivers.sqlite.JdbcSqliteDriver
+import java.io.File
 
-fun main() = application {
-    val database = AppDatabase(DatabaseDriverFactory().createDriver())
-    Window(onCloseRequest = ::exitApplication, title = "Hands-on Pertemuan 7 — Local Data Persistence") {
-        App(database)
+actual class DatabaseDriverFactory {
+    actual fun createDriver(): SqlDriver {
+        // 1. Tentukan lokasi file database di direktori pengguna
+        val userHome = System.getProperty("user.home")
+        val databaseFile = File(userHome, "lapor_kampus.db")
+
+        // 2. Buat driver dengan path file fisik
+        val driver = JdbcSqliteDriver("jdbc:sqlite:${databaseFile.absolutePath}")
+
+        // 3. Buat skema jika file database baru pertama kali dibuat
+        // (Cek apakah file sudah ada, jika belum, buat skema)
+        if (!databaseFile.exists()) {
+            AppDatabase.Schema.create(driver)
+        }
+
+        return driver
     }
 }
