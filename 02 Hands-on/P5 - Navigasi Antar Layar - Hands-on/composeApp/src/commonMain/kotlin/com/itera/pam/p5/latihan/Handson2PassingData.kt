@@ -13,6 +13,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import kotlinx.serialization.Serializable
+
+
+@Serializable object RuteHome
+@Serializable data class RuteDetail(val itemId: Int)
 
 // Hands-on 2: Passing Data via Arguments
 private data class Item(val id: Int, val nama: String)
